@@ -1,4 +1,4 @@
-@import 'tailwindcss';
+@import "tailwindcss";
 
 /* PortGate theme */
 @theme inline {
@@ -124,16 +124,16 @@
 .reveal.is-visible {
   animation: pg-fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
-.reveal[data-delay='1'].is-visible {
+.reveal[data-delay="1"].is-visible {
   animation-delay: 0.08s;
 }
-.reveal[data-delay='2'].is-visible {
+.reveal[data-delay="2"].is-visible {
   animation-delay: 0.16s;
 }
-.reveal[data-delay='3'].is-visible {
+.reveal[data-delay="3"].is-visible {
   animation-delay: 0.24s;
 }
-.reveal[data-delay='4'].is-visible {
+.reveal[data-delay="4"].is-visible {
   animation-delay: 0.32s;
 }
 
@@ -154,7 +154,7 @@
   animation: pg-float 6s ease-in-out infinite;
 }
 .pg-ping-dot::after {
-  content: '';
+  content: "";
   position: absolute;
   inset: 0;
   border-radius: 9999px;

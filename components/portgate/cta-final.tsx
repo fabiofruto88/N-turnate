@@ -1,17 +1,17 @@
-'use client'
+"use client";
 
-import { Check } from 'lucide-react'
-import { useDemoModal } from './demo-modal'
-import { Reveal } from './reveal'
+import { Check } from "lucide-react";
+import { useDemoModal } from "./demo-modal";
+import { Reveal } from "./reveal";
 
 const TRUST = [
-  'Sin compromiso ni contrato inicial',
-  'Demo personalizada para tu operación',
-  'Implementación en menos de 2 semanas',
-]
+  "Sin compromiso ni contrato inicial",
+  "Demo personalizada para tu operación",
+  "Implementación en menos de 2 semanas",
+];
 
 export function CtaFinal() {
-  const { open } = useDemoModal()
+  const { open } = useDemoModal();
 
   return (
     <section
@@ -67,5 +67,5 @@ export function CtaFinal() {
         </Reveal>
       </div>
     </section>
-  )
+  );
 }

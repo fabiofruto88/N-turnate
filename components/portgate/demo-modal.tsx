@@ -1,4 +1,4 @@
-'use client'
+"use client";
 
 import {
   createContext,
@@ -7,49 +7,50 @@ import {
   useEffect,
   useState,
   type ReactNode,
-} from 'react'
-import { CheckCircle2, Loader2, X } from 'lucide-react'
+} from "react";
+import { CheckCircle2, Loader2, X } from "lucide-react";
 
 type DemoModalContextValue = {
-  open: () => void
-}
+  open: () => void;
+};
 
-const DemoModalContext = createContext<DemoModalContextValue | null>(null)
+const DemoModalContext = createContext<DemoModalContextValue | null>(null);
 
 export function useDemoModal() {
-  const ctx = useContext(DemoModalContext)
-  if (!ctx) throw new Error('useDemoModal must be used within DemoModalProvider')
-  return ctx
+  const ctx = useContext(DemoModalContext);
+  if (!ctx)
+    throw new Error("useDemoModal must be used within DemoModalProvider");
+  return ctx;
 }
 
 export function DemoModalProvider({ children }: { children: ReactNode }) {
-  const [isOpen, setIsOpen] = useState(false)
-  const [status, setStatus] = useState<'idle' | 'loading' | 'done'>('idle')
+  const [isOpen, setIsOpen] = useState(false);
+  const [status, setStatus] = useState<"idle" | "loading" | "done">("idle");
 
   const open = useCallback(() => {
-    setStatus('idle')
-    setIsOpen(true)
-  }, [])
+    setStatus("idle");
+    setIsOpen(true);
+  }, []);
 
-  const close = useCallback(() => setIsOpen(false), [])
+  const close = useCallback(() => setIsOpen(false), []);
 
   useEffect(() => {
-    if (!isOpen) return
+    if (!isOpen) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') close()
-    }
-    document.body.style.overflow = 'hidden'
-    window.addEventListener('keydown', onKey)
+      if (e.key === "Escape") close();
+    };
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
     return () => {
-      document.body.style.overflow = ''
-      window.removeEventListener('keydown', onKey)
-    }
-  }, [isOpen, close])
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [isOpen, close]);
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault()
-    setStatus('loading')
-    setTimeout(() => setStatus('done'), 1100)
+    e.preventDefault();
+    setStatus("loading");
+    setTimeout(() => setStatus("done"), 1100);
   }
 
   return (
@@ -88,7 +89,7 @@ export function DemoModalProvider({ children }: { children: ReactNode }) {
               </button>
             </div>
 
-            {status === 'done' ? (
+            {status === "done" ? (
               <div className="flex flex-col items-center gap-3 px-6 py-12 text-center">
                 <CheckCircle2 className="size-14 text-accent" />
                 <h4 className="text-xl font-bold text-navy">¡Recibido!</h4>
@@ -105,7 +106,10 @@ export function DemoModalProvider({ children }: { children: ReactNode }) {
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="flex flex-col gap-4 px-6 py-6">
+              <form
+                onSubmit={handleSubmit}
+                className="flex flex-col gap-4 px-6 py-6"
+              >
                 <Field label="Nombre" htmlFor="pg-name">
                   <input
                     id="pg-name"
@@ -131,10 +135,7 @@ export function DemoModalProvider({ children }: { children: ReactNode }) {
                     className="pg-input"
                   />
                 </Field>
-                <Field
-                  label="Vehículos en flota"
-                  htmlFor="pg-fleet"
-                >
+                <Field label="Vehículos en flota" htmlFor="pg-fleet">
                   <select id="pg-fleet" className="pg-input" defaultValue="">
                     <option value="" disabled>
                       Selecciona un rango
@@ -148,16 +149,16 @@ export function DemoModalProvider({ children }: { children: ReactNode }) {
 
                 <button
                   type="submit"
-                  disabled={status === 'loading'}
+                  disabled={status === "loading"}
                   className="mt-2 flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3.5 text-sm font-bold text-navy transition-transform hover:scale-[1.02] disabled:opacity-70"
                 >
-                  {status === 'loading' ? (
+                  {status === "loading" ? (
                     <>
                       <Loader2 className="size-4 animate-spin" />
                       Enviando…
                     </>
                   ) : (
-                    'Solicitar demo'
+                    "Solicitar demo"
                   )}
                 </button>
                 <p className="text-center text-xs text-slate">
@@ -188,7 +189,7 @@ export function DemoModalProvider({ children }: { children: ReactNode }) {
         </div>
       )}
     </DemoModalContext.Provider>
-  )
+  );
 }
 
 function Field({
@@ -196,14 +197,14 @@ function Field({
   htmlFor,
   children,
 }: {
-  label: string
-  htmlFor: string
-  children: ReactNode
+  label: string;
+  htmlFor: string;
+  children: ReactNode;
 }) {
   return (
     <label htmlFor={htmlFor} className="flex flex-col gap-1.5">
       <span className="text-xs font-semibold text-navy">{label}</span>
       {children}
     </label>
-  )
+  );
 }
